@@ -1,10 +1,10 @@
-> Lynx SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [← previous](06-functional-inventory-lineage.md) · [next →](08-functional-security-governance.md)
+> Pipedex SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [← previous](06-functional-inventory-lineage.md) · [next →](08-functional-security-governance.md)
 
 ### 3.9 Scheduling and execution
 | ID | Requirement | Pri |
 |---|---|---|
-| FR-SCH-01 | The scan → inventory → interconnection → lineage pipeline shall be runnable as a single command (e.g., `lynx run`) suitable for cron or Kubernetes CronJob, with documented exit codes. | M |
-| FR-SCH-02 | Lynx shall also provide an internal scheduler configurable with cron expressions, globally and per source. | S |
+| FR-SCH-01 | The scan → inventory → interconnection → lineage pipeline shall be runnable as a single command (e.g., `pipedex run`) suitable for cron or Kubernetes CronJob, with documented exit codes. | M |
+| FR-SCH-02 | Pipedex shall also provide an internal scheduler configurable with cron expressions, globally and per source. | S |
 | FR-SCH-03 | Stages shall be individually runnable (`scan`, `inventory`, `link`, `lineage`) and resumable after failure. | M |
 | FR-SCH-04 | Overlapping runs shall be prevented with a run lock; stale locks shall expire. | M |
 | FR-SCH-05 | Each run shall produce a report: duration, assets found/changed/missing, new detections, new/changed links, errors, pending suggestions. | M |
@@ -48,17 +48,17 @@ Automated discovery will not find every connection, and some it finds will be wr
 
 ### 3.11 Metadata store (database)
 
-Lynx keeps its own state (definitions, rules, bindings, inventory, interconnections, lineage, provenance, audit log, run history) in a metadata store. The user chooses **either PostgreSQL or SQLite** by configuration.
+Pipedex keeps its own state (definitions, rules, bindings, inventory, interconnections, lineage, provenance, audit log, run history) in a metadata store. The user chooses **either PostgreSQL or SQLite** by configuration.
 
 | ID | Requirement | Pri |
 |---|---|---|
 | FR-DB-01 | The database backend shall be selected by a configuration setting (e.g., connection URL `postgresql://…` or `sqlite:///path`) with no code changes. | M |
 | FR-DB-02 | Both backends shall support the full functional feature set, including manual/auto layers (§3.8), audit log, lineage queries and run locking. Differences shall be limited to scale and concurrency. | M |
 | FR-DB-03 | The persistence layer shall be a single abstraction (ORM/query builder) with one schema definition and one migration set that applies to both backends. Backend-specific SQL shall be isolated and tested. | M |
-| FR-DB-04 | Schema migrations shall be versioned, run automatically or on demand (`lynx db migrate`), and be safe to repeat. | M |
+| FR-DB-04 | Schema migrations shall be versioned, run automatically or on demand (`pipedex db migrate`), and be safe to repeat. | M |
 | FR-DB-05 | Features that differ between backends (JSON columns, full-text search, recursive queries for lineage traversal, concurrent writers, locking) shall use portable constructs or have per-backend implementations covered by the same tests. | M |
 | FR-DB-06 | SQLite mode shall be documented as suited to single-node, small-to-medium, or evaluation deployments. It shall use WAL mode and serialize writes. The server shall refuse to run multiple server instances or concurrent scheduler processes against one SQLite file. | M |
 | FR-DB-07 | PostgreSQL mode shall support multi-instance deployments (e.g., multiple API/worker processes, 500 connected agents) using advisory locks or equivalent for run locking (FR-SCH-04). | M |
-| FR-DB-08 | Lynx shall provide export/import of the metadata store in a backend-neutral format so users can migrate between SQLite and PostgreSQL without losing provenance, audit history or manual settings. | S |
+| FR-DB-08 | Pipedex shall provide export/import of the metadata store in a backend-neutral format so users can migrate between SQLite and PostgreSQL without losing provenance, audit history or manual settings. | S |
 | FR-DB-09 | Backup/restore procedures for both backends shall be documented. SQLite backups shall use a consistent method (online backup API), not a plain file copy of a live database. | M |
 | FR-DB-10 | The CI test suite shall run the full test set against both backends. | M |

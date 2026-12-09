@@ -1,8 +1,8 @@
-> Lynx SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [← previous](10-non-functional-requirements.md) · [next →](12-processing-rules.md)
+> Pipedex SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [← previous](10-non-functional-requirements.md) · [next →](12-processing-rules.md)
 
 ## 5. Data Model
 
-This section defines the logical data model of Lynx's own metadata store (§3.11). It covers entities, keys, relationships, provenance and lifecycles. Physical details (column types, indexes) are decided at design time within the rules in §5.7.
+This section defines the logical data model of Pipedex's own metadata store (§3.11). It covers entities, keys, relationships, provenance and lifecycles. Physical details (column types, indexes) are decided at design time within the rules in §5.7.
 
 ### 5.1 Modelling principles
 
@@ -153,7 +153,7 @@ Rules: automated processes write only `auto_*` columns (FR-MAN-02); a differing 
 | Concept | Rule |
 |---|---|
 | **Data ID** | Mnemonic or numeric path code (`PII.CONTACT.EMAIL`), unique, immutable after activation, reserved forever after retirement (FR-DEF-02) |
-| **Asset ID / URN** | Internal immutable `asset_id`, plus a descriptive URN `lynx:<platform>:<source>:<container-path>:<object>[:<field-path>]`. Matching across runs uses native identifiers where available (table OID, object key, collection UUID) and falls back to the path; rename suggestions are raised when a path disappears and a similar one appears (FR-INV-04) |
+| **Asset ID / URN** | Internal immutable `asset_id`, plus a descriptive URN `pipedex:<platform>:<source>:<container-path>:<object>[:<field-path>]`. Matching across runs uses native identifiers where available (table OID, object key, collection UUID) and falls back to the path; rename suggestions are raised when a path disappears and a similar one appears (FR-INV-04) |
 | **Link key** | Hash of (source asset, target asset, relation type, field mapping if any); remembers manual rejections across runs (FR-LIN-03) |
 | **Finding key** | Hash of (rule, asset, data item) for de-duplication across runs |
 | **Idempotency key** | `(job_id, batch sequence)` for result batches from workers and agents (FR-AGT-08) |

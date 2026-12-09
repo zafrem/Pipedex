@@ -1,4 +1,4 @@
-> Lynx SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [← previous](11-data-model.md) · [next →](13-acceptance-criteria.md)
+> Pipedex SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [← previous](11-data-model.md) · [next →](13-acceptance-criteria.md)
 
 ## 6. Key Processing Rules
 

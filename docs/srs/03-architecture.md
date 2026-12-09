@@ -1,4 +1,4 @@
-> Lynx SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [← previous](02-overall-description.md) · [next →](04-functional-definitions-patterns.md)
+> Pipedex SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [← previous](02-overall-description.md) · [next →](04-functional-definitions-patterns.md)
 
 ### 2.4 System architecture
 
@@ -7,7 +7,7 @@ This section describes the architecture the requirements in §3–§4 assume. It
 #### 2.4.1 Logical view
 
 ```
-                           ┌──────────────────────── Lynx Server (control plane) ────────────────────────┐
+                           ┌──────────────────────── Pipedex Server (control plane) ────────────────────────┐
   Users ──► Web UI ──┐     │                                                                              │
   Scripts ─► CLI ────┼────►│ API Gateway ─► AuthN/AuthZ (roles, SSO) ─┬─► Definition Service (3-level,     │
   Tools ───► REST ───┘     │                                           │    versions, review, suggestions)  │
@@ -32,7 +32,7 @@ This section describes the architecture the requirements in §3–§4 assume. It
                            └──────────────────────────────▲────────────────────▲─────────────────────────┘
                                                           │ jobs/rules (pull)  │ results (outbound only)
                                     ┌─────────────────────┴───────┐   ┌────────┴──────────────────────────┐
-                                    │ Central Scan Workers        │   │ Lynx Agent (in source network)    │
+                                    │ Central Scan Workers        │   │ Pipedex Agent (in source network)    │
                                     │ (default, §3.5.1)           │   │ only where required (§3.5.1)      │
                                     ├─────────────────────────────┤   ├───────────────────────────────────┤
                                     │ Scan Engine: sampler, regex │   │ same Scan Engine and connectors,  │
@@ -62,7 +62,7 @@ This section describes the architecture the requirements in §3–§4 assume. It
 | **Lineage Service** | Derives and stores links (declared, parsed, inferred, manual), builds graph, time snapshots, sensitivity propagation | §3.7, FR-POS-01 |
 | **Posture Service** | Rule-based findings, retention checks, blast radius, risk score, compliance views, dashboards | §3.14.3, §3.15 |
 | **Audit & Log Service** | Tamper-evident audit written in the same transaction as the change; structured operational logs and metrics | §3.13 |
-| **Retention Job** | Archival and purge of Lynx's own data, legal holds | §3.14.1 |
+| **Retention Job** | Archival and purge of Pipedex's own data, legal holds | §3.14.1 |
 | **Notifier / Exporter** | Alerts, webhooks, SIEM, ticketing, catalog and GRC integrations, OpenLineage/CSV/JSON export | FR-SCH-06, FR-POS-12 |
 | **Metadata Store** | PostgreSQL or SQLite behind one persistence layer and one migration set | §3.11 |
 
@@ -100,7 +100,7 @@ This section describes the architecture the requirements in §3–§4 assume. It
 | Zone | Contents | Boundary rules |
 |---|---|---|
 | **User zone** | Browsers, CLI, API clients | Authenticated, role-checked on the server for every call |
-| **Control plane** | Lynx Server, queue, Metadata Store | No direct access to scanned systems; accessible from agents and workers only through authenticated channels |
+| **Control plane** | Pipedex Server, queue, Metadata Store | No direct access to scanned systems; accessible from agents and workers only through authenticated channels |
 | **Scan plane** | Central workers and agents | Holds resolved credentials in memory only; only read operations leave this zone toward sources; only metadata and aggregates return |
 | **Source zone** | Scanned storage systems and pipelines | Never written to; owned and changed only by their owners |
 | **External services** | LLM/search, Vault, IAM/KMS, SIEM, ticketing | Outbound only; LLM/search receive only definition metadata and research queries (FR-PAT-27) |

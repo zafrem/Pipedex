@@ -1,4 +1,4 @@
-> Lynx SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [← previous](13-acceptance-criteria.md)
+> Pipedex SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [← previous](13-acceptance-criteria.md)
 
 ## 8. Open Questions
 
@@ -34,21 +34,21 @@
 30. Is a graphical drag-and-drop link editor required for v1, or is a form-based "add upstream/downstream" flow sufficient at first?
 31. Is field-level (column) mapping editing required in the UI for v1, or only asset-level links?
 32. Should manually created links take effect immediately, or require review/approval like definition changes (FR-DEF-16)?
-33. Should Lynx's own retention defaults (§3.14.1) follow a specific legal requirement, e.g., 7 years for audit logs, 13 months for run history?
+33. Should Pipedex's own retention defaults (§3.14.1) follow a specific legal requirement, e.g., 7 years for audit logs, 13 months for run history?
 34. How long should the grace period be before a missing asset becomes `deleted` (draft: 14 days), and is the recovery window (draft: 90 days) right?
 35. Is retention evidence collection (TTL, lifecycle rules, timestamp ranges) required for v1, or only displaying the policy per asset?
 36. Is integration with a ticketing system (Jira, ServiceNow) wanted for retention findings and deletion requests?
-37. Are data subject requests (access, erasure) in scope for Lynx beyond its own user data, given that it stores only masked samples?
+37. Are data subject requests (access, erasure) in scope for Pipedex beyond its own user data, given that it stores only masked samples?
 38. Which metadata attributes matter most for v1 (draft list: last write timestamp, retention, size/row count, encryption, region, owner)? Which are optional?
-39. May Lynx run the opt-in bounded newest-value lookup (index/partition based, FR-MET-04) to determine last write time, or must it rely on catalog metadata and sampling only?
+39. May Pipedex run the opt-in bounded newest-value lookup (index/partition based, FR-MET-04) to determine last write time, or must it rely on catalog metadata and sampling only?
 40. Should attribute history be kept for every run, or only changes plus periodic snapshots (storage cost)?
 41. Which attribute-based rules/findings should be shipped as defaults (e.g., unencrypted restricted data, stale data, retention above policy)?
 42. Which DSPM capabilities are essential for v1 (posture rules, risk scoring, compliance views), and which can wait?
 43. Should sensitivity inheritance along lineage (FR-POS-01) be shown by default in views, or only on request?
-44. Which external tools should Lynx integrate with first (SIEM, ticketing, GRC, data catalog)?
+44. Which external tools should Pipedex integrate with first (SIEM, ticketing, GRC, data catalog)?
 45. What are the default sample sizes and ceiling per asset (draft: 1,000 values per field, 10,000 rows per object), and what minimum detectable prevalence and confidence level (draft: 1% at 95%) are acceptable?
-46. Is it acceptable that rare sensitive data may be missed by sampling (reported with confidence), or does any source or definition require a stricter approach, e.g., exhaustive checking by the system owner outside Lynx?
-47. Should scans prefer read replicas or snapshots by default where available, and may Lynx require a replica for large production databases?
+46. Is it acceptable that rare sensitive data may be missed by sampling (reported with confidence), or does any source or definition require a stricter approach, e.g., exhaustive checking by the system owner outside Pipedex?
+47. Should scans prefer read replicas or snapshots by default where available, and may Pipedex require a replica for large production databases?
 48. Which languages must the UI and data definitions support at launch?
 49. Should the job queue be built on the metadata store for all profiles, or should an external broker (e.g., Redis, RabbitMQ, a cloud queue) be supported for large deployments?
 50. Is a monolithic deployable (one codebase, several roles) preferred over separately deployed microservices for the control plane?

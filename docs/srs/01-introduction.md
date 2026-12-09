@@ -1,12 +1,12 @@
-> Lynx SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [next →](02-overall-description.md)
+> Pipedex SRS v0.1 (Draft) · [↑ SRS index](../SRS.md) · [next →](02-overall-description.md)
 
 ## 1. Introduction
 
 ### 1.1 Purpose
-This document specifies the requirements for **Lynx**, a system that discovers where an organization's internal data lives, inventories it, maps how it is connected, and produces data lineage. The process runs automatically on a schedule and never overwrites configuration that people have set by hand.
+This document specifies the requirements for **Pipedex**, a system that discovers where an organization's internal data lives, inventories it, maps how it is connected, and produces data lineage. The process runs automatically on a schedule and never overwrites configuration that people have set by hand.
 
 ### 1.2 Scope
-Lynx will:
+Pipedex will:
 
 1. Let users define **internal data definitions** (e.g., "customer email", "national ID", "card number").
 2. **Generate regex patterns** for each definition, with LLM assistance.
@@ -30,7 +30,7 @@ Out of scope for v1: remediation or masking of data, access-control enforcement,
 | Pattern Binding | The executable form of a Detection Rule for one platform/dialect, with an execution mode and applicability status |
 | Platform Capability Profile | A connector's declaration of regex dialect, pushdown support, value types and allowed scan layers |
 | Vault / IAM authentication | Two of the three source authentication methods (besides ID/PW): credentials fetched from HashiCorp Vault, or the scanner's own cloud/workload identity used without stored passwords |
-| Lynx Agent | A lightweight process deployed near a data source that scans locally and reports results to the Lynx server |
+| Pipedex Agent | A lightweight process deployed near a data source that scans locally and reports results to the Pipedex server |
 | Coverage | Whether an asset was actually evaluated for a definition, and how (or why not) |
 | Metadata/configuration attribute | A described property of an inventory item (e.g., last write timestamp, retention period, size, encryption, region) that is collected automatically or entered manually, with provenance |
 | Asset | A scannable object: database, schema, table, column, collection, field, graph label/edge type, vector index, bucket/file, topic, etc. |
@@ -50,20 +50,20 @@ Define data ─► Generate patterns (LLM) ─► Scan ─► Inventory ─► I
 
 ### 1.5 Product positioning: between DSPM and data lineage
 
-Lynx sits between two product categories and deliberately combines their strengths.
+Pipedex sits between two product categories and deliberately combines their strengths.
 
-| | DSPM (Data Security Posture Management) | Data lineage tools | **Lynx** |
+| | DSPM (Data Security Posture Management) | Data lineage tools | **Pipedex** |
 |---|---|---|---|
 | Core question | *Where is sensitive data and how exposed is it?* | *Where does data come from and where does it go?* | ***Where is sensitive data, how is it kept, and how does it flow, so what is the impact?*** |
 | Strength | Discovery, classification, posture checks (encryption, exposure, access) | Dependencies, pipelines, impact analysis | Both, in one model |
 | Typical weakness | Assets are isolated: no view of flow, copies or downstream impact | Little knowledge of what the data *is* or how sensitive it is | Not a remediation, DLP, access-control or full BI-lineage product |
 
-What this means for Lynx:
+What this means for Pipedex:
 
 1. **Sensitivity-aware lineage:** lineage edges and paths carry the data items (Data IDs) found at their endpoints, so users see how sensitive data travels.
 2. **Lineage-aware posture:** security and retention findings are shown with their context: where the data came from, what copies exist downstream, and what else is affected (blast radius).
 3. **Definition-driven:** classification starts from the organization's own three-level data definitions, with retention periods and regulations (§3.1), not only generic built-in classifiers.
-4. **Read-only and inventory-first:** Lynx observes, maps and reports; it does not modify systems (§2.3, NFR-SEC-09), enforce access, or remediate. It hands findings to the owners and tools that do.
+4. **Read-only and inventory-first:** Pipedex observes, maps and reports; it does not modify systems (§2.3, NFR-SEC-09), enforce access, or remediate. It hands findings to the owners and tools that do.
 5. **Human-curated:** automatic discovery is combined with manual metadata and links that automation never overwrites (§3.8).
 
 Out of scope as a consequence: real-time monitoring of data access (DAM/DLP), automated remediation or masking, identity/entitlement governance beyond recorded access attributes, and BI-dashboard-level lineage in v1.

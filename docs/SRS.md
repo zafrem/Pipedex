@@ -1,4 +1,4 @@
-# Lynx — Software Requirements Specification
+# Pipedex — Software Requirements Specification
 
 | Item | Value |
 |---|---|
@@ -6,7 +6,7 @@
 | Date | 2026-12-10 |
 | Status | For review |
 
-**Lynx** discovers where an organization's internal data lives, inventories it, maps how it is connected, and generates data lineage, positioned between DSPM (data security posture) and data lineage tools. It runs on a schedule, scans read-only by random sampling, and never overwrites manual configuration.
+**Pipedex** discovers where an organization's internal data lives, inventories it, maps how it is connected, and generates data lineage, positioned between DSPM (data security posture) and data lineage tools. It runs on a schedule, scans read-only by random sampling, and never overwrites manual configuration.
 
 The specification is split into several files so each can be read, reviewed and changed on its own. **Section numbers (§) are the same as in the original single document**, so references such as "§3.8" or "FR-MAN-02" are unchanged. Use the map below to find them.
 
@@ -55,5 +55,5 @@ The specification is split into several files so each can be read, reviewed and 
 | `NFR-SEC`, `NFR-PERF`, `NFR-REL`, `NFR-MNT`, `NFR-QUA`, `NFR-USE`, `NFR-SCA`, `NFR-AVL`, `NFR-PRA` | Non-functional | 10 |
 | `AD-` / `DM-` | Architectural decisions / data model rules | 03 / 11 |
 
-- **Key terms** (Data ID, Detection Rule, Pattern Binding, Coverage, Research Record, Lynx Agent, …) are defined in the glossary in §1.3 ([01-introduction.md](srs/01-introduction.md)).
+- **Key terms** (Data ID, Detection Rule, Pattern Binding, Coverage, Research Record, Pipedex Agent, …) are defined in the glossary in §1.3 ([01-introduction.md](srs/01-introduction.md)).
 - Each file starts with a navigation line linking to the index and to the previous and next file.
