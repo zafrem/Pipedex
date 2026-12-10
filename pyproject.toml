@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipedex"
+version = "0.1.0"
+description = "Data scan, inventory and lineage: where sensitive data lives, how it is kept, and how it flows"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+pipedex = "pipedex.cli:main"
+
+[project.entry-points."pipedex.connectors"]
+# third-party packages register connectors here: name = "package.module:ConnectorClass"
+
+[tool.setuptools.packages.find]
+where = ["src"]
